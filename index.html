@@ -1,515 +1,507 @@
-
 <!DOCTYPE html>
 <html lang="km">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090812">
-<title>DP TOPUP | Roblox Store</title>
-<link rel="icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPsOQQOi1aYPB0B91hHF5vRRagRL5XWGeyXh8P1laiJoTeZX6NtLIJSQg&s=10" type="image/png">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Battambang:wght@400;700;900&display=swap');
+<title>KOMPHEAK × SIVMEY | ស្នេហ៍របស់យើង</title>
 
-:root {
-  --bg:#090812;
-  --panel:#141321;
-  --card:#1a1829;
-  --purple:#9855ff;
-  --pink:#ff4fbd;
-  --white:#fff;
-  --muted:#aaa5bb;
-  --border:#302a46;
+<link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Kantumruy+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+ --pink:#ff5c9a;
+ --pink2:#ff9cbd;
+ --deep:#bd316e;
+ --white:#fff;
+ --text:#a33c67;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:85px}
+
 body{
-  background:var(--bg);color:var(--white);
-  font-family:Battambang,Arial,sans-serif;line-height:1.7;
+ font-family:'Kantumruy Pro','Battambang',sans-serif;
+ min-height:100vh;
+ overflow-x:hidden;
+ color:var(--text);
+ background:linear-gradient(135deg,#ffe7f0,#ffc5da,#fff0f6,#f7d1e4);
+ background-size:300% 300%;
+ animation:background 15s infinite alternate;
 }
-a{text-decoration:none;color:inherit}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-.nav{
-  position:sticky;top:0;z-index:20;
-  background:#090812ed;backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
+
+@keyframes background{
+ 0%{background-position:0 0}
+ 100%{background-position:100% 100%}
 }
-.nav-inner{
-  max-width:1150px;margin:auto;padding:12px 20px;
-  display:flex;align-items:center;justify-content:space-between;gap:15px;
+
+#particles{
+ position:fixed;inset:0;
+ pointer-events:none;z-index:0;
+ overflow:hidden;
 }
-.brand{
-  display:flex;align-items:center;gap:10px;
-  font:bold 21px Arial,sans-serif;letter-spacing:.5px;
+
+.particle{
+ position:absolute;bottom:-50px;
+ animation:floatUp linear forwards;
+ opacity:.6;
 }
-.brand-name span{
-  background:linear-gradient(90deg,#b88aff,#ff65ca);
-  color:transparent;background-clip:text;
+
+@keyframes floatUp{
+ to{transform:translateY(-115vh) rotate(360deg);opacity:0}
 }
-.logo{
-  width:44px;height:44px;border-radius:13px;
-  display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--purple),var(--pink));
-  box-shadow:0 0 24px #9855ff55;
+
+.container{
+ position:relative;z-index:1;
+ width:100%;max-width:520px;
+ min-height:100vh;margin:auto;
+ padding:25px 16px;
+ display:flex;align-items:center;
 }
-.logo svg{width:32px;height:32px;fill:white}
-.nav-links{display:flex;gap:18px;font-size:12px}
-.nav-links a{color:#d5cfe4}
-.nav-links a:hover{color:#c7a0ff}
-.hero{
-  position:relative;overflow:hidden;
-  background:
-    radial-gradient(ellipse at 78% 38%,#52248a88,transparent 38%),
-    linear-gradient(120deg,#0a0913,#19102a 60%,#0b0914);
+
+.screen{display:none;width:100%;animation:fade .7s ease}
+.screen.active{display:block}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(25px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
 }
-.hero:after{
-  content:"";position:absolute;width:300px;height:300px;
-  right:10%;top:50px;border-radius:50%;
-  background:linear-gradient(135deg,var(--purple),var(--pink));
-  filter:blur(100px);opacity:.2;pointer-events:none;
-}
-.hero-inner{
-  position:relative;z-index:1;max-width:1150px;
-  margin:auto;padding:75px 22px 85px;
-}
-.eyebrow{
-  display:inline-block;padding:5px 12px;border-radius:30px;
-  border:1px solid #8557b8;color:#d8c1ff;font-size:11px;
-}
-.hero h1{
-  font:900 clamp(48px,8vw,85px)/1.08 Arial,sans-serif;
-  letter-spacing:-3px;margin:22px 0;
-}
-.gradient-text{
-  background:linear-gradient(90deg,#bd93ff,#ff6bc9);
-  color:transparent;background-clip:text;
-}
-.hero p{max-width:560px;color:#c5bfd5;font-size:13px}
-.btn{
-  display:inline-block;padding:11px 19px;margin-top:20px;
-  border:0;border-radius:9px;
-  background:linear-gradient(100deg,var(--purple),var(--pink));
-  color:white;font-size:12px;font-weight:bold;
-}
-.btn:hover,.order-btn:hover,.submit:hover{filter:brightness(1.15)}
-.trust{
-  max-width:1100px;margin:auto;padding:16px;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
-}
-.trust-item{
-  padding:13px 7px;text-align:center;
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:12px;
-}
-.trust-item strong{display:block;font-size:12px}
-.trust-item small{color:var(--muted);font-size:10px}
-.container{max-width:1150px;margin:auto;padding:30px 20px}
-.section-head{margin-bottom:20px}
-.section-head small{
-  color:#bc91ff;font-size:10px;letter-spacing:2px;
-}
-.section-head h2{font-size:26px;margin:2px 0}
-.section-head p{color:var(--muted);font-size:12px}
-.grid{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
-}
+
 .card{
-  overflow:hidden;border:1px solid var(--border);border-radius:15px;
-  background:linear-gradient(145deg,#201b31,#12111d);
-  transition:transform .25s,border-color .25s;
+ padding:30px 23px;
+ text-align:center;
+ border:1px solid #ffffffc9;
+ border-radius:30px;
+ background:rgba(255,255,255,.55);
+ backdrop-filter:blur(25px);
+ box-shadow:15px 15px 35px #cf63913b,-10px -10px 30px #ffffffa3,inset 1px 1px 1px white;
 }
-.card:hover{transform:translateY(-4px);border-color:#9b65ff}
-.art{
-  height:185px;position:relative;overflow:hidden;
-  background:#211535;isolation:isolate;
+
+.logo{
+ width:70px;height:70px;
+ margin:0 auto 18px;
+ border-radius:24px;
+ display:grid;place-items:center;
+ background:linear-gradient(145deg,#ffb3ce,#ef478b);
+ color:white;font-size:25px;font-weight:800;
+ box-shadow:8px 8px 18px #c9478250,-5px -5px 15px white;
+ transform:rotate(-7deg);
 }
-.art .photo{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;z-index:-2;
-  transition:transform .4s;
+
+.brand{font-size:25px;font-weight:800;letter-spacing:1px;color:#d6387b}
+.subtitle{font-size:12px;letter-spacing:1px;color:#b96b8b;margin:10px 0 25px}
+h2{font-size:21px;color:#d6387b;margin:12px 0}
+.description{font-size:13px;line-height:2;color:#9c5675}
+
+.gift{
+ width:170px;height:170px;margin:20px auto;
+ display:grid;place-items:center;position:relative;
+ perspective:500px;cursor:pointer;
 }
-.card:hover .art .photo{transform:scale(1.06)}
-.art:after{
-  content:"";position:absolute;inset:0;z-index:-1;
-  background:linear-gradient(0deg,#080711e8,transparent 90%);
+
+.gift-box{
+ width:120px;height:95px;position:relative;
+ background:linear-gradient(145deg,#ff83b1,#df327b);
+ border-radius:9px;
+ box-shadow:12px 18px 25px #ba347050;
+ animation:giftFloat 2s infinite;
 }
-.art .tag{
-  position:absolute;left:10px;top:10px;z-index:2;
-  padding:3px 9px;border-radius:20px;
-  background:#080711d9;border:1px solid #ffffff38;
-  font:10px Arial,sans-serif;letter-spacing:.5px;
+
+.gift-box:before{
+ content:"";position:absolute;top:-20px;left:-10px;
+ width:140px;height:25px;
+ background:linear-gradient(135deg,#ffb3d0,#f45191);
+ border-radius:6px;
 }
-.art-title{
-  position:absolute;left:13px;bottom:12px;z-index:2;
-  font:900 23px Arial,sans-serif;
-  text-shadow:0 2px 10px #000;
+
+.gift-box:after{
+ content:"";position:absolute;top:-20px;left:48px;
+ width:23px;height:115px;
+ background:linear-gradient(90deg,#ffe2ed,#fff);
 }
-.info{padding:14px}
-.info h3{font-size:15px}
-.desc{min-height:43px;color:var(--muted);font-size:11px}
-.price{
-  font:bold 27px Arial,sans-serif;margin:10px 0 14px;
+
+@keyframes giftFloat{50%{transform:translateY(-13px) rotateY(12deg)}}
+
+.btn{
+ width:100%;padding:15px 20px;border:0;
+ border-radius:16px;
+ background:linear-gradient(135deg,#ff85b2,#df347d);
+ color:white;font-size:14px;font-weight:700;
+ font-family:inherit;cursor:pointer;
+ box-shadow:0 8px 0 #bb326a,0 13px 25px #d8428050;
+ transition:.2s;
 }
-.price small{font-size:11px;color:var(--muted);font-weight:normal}
-.order-btn{
-  width:100%;padding:10px;border:0;border-radius:8px;
-  background:linear-gradient(100deg,var(--purple),var(--pink));
-  color:white;font-size:12px;font-weight:bold;
+
+.btn:active{transform:translateY(6px);box-shadow:0 2px 0 #bb326a}
+
+.btn.light{
+ background:white;color:#d6387b;
+ box-shadow:0 6px 18px #c84a801e;
+ border:1px solid #ffd1e1;
 }
-.vc-section{
-  margin:38px 0;padding:22px;
-  background:#11101c;border:1px solid var(--border);
-  border-radius:15px;
+
+.envelope{
+ width:130px;height:90px;margin:25px auto;
+ position:relative;border-radius:10px;
+ background:linear-gradient(145deg,#ff8db8,#e33a81);
 }
-.vc-section h2{font-size:24px}
-.vc-section>p{font-size:12px;color:var(--muted);margin-bottom:18px}
-.form-box{
-  padding:23px;background:var(--panel);
-  border:1px solid var(--border);border-radius:15px;
+
+.envelope:before{
+ content:"";position:absolute;top:0;left:0;
+ border-left:65px solid transparent;
+ border-right:65px solid transparent;
+ border-top:55px solid #ffc0d8;
 }
-.form-box h2{font-size:24px}
-.sub{font-size:12px;color:var(--muted);margin-bottom:20px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
-.full{grid-column:1/-1}
-label{display:block;font-size:12px;margin-bottom:6px;color:#e5dff0}
-input,select,textarea{
-  width:100%;padding:12px;background:#090812;color:white;
-  border:1px solid #39334d;border-radius:8px;outline:none;
+
+.letter{
+ text-align:left;
+ background:linear-gradient(145deg,#fff,#fff0f6);
+ padding:23px;border:1px solid #ffc3d9;
+ border-radius:18px;font-size:13px;
+ line-height:2.2;color:#9d466b;
+ box-shadow:inset 3px 3px 10px #e9c1d0;
 }
-input:focus,select:focus,textarea:focus{border-color:var(--purple)}
-textarea{min-height:85px;resize:vertical}
-.submit{
-  width:100%;padding:13px;margin-top:18px;border:0;
-  border-radius:9px;background:linear-gradient(100deg,var(--purple),var(--pink));
-  color:white;font-weight:bold;
+
+.lock{
+ width:85px;height:85px;margin:15px auto 25px;
+ border-radius:26px;
+ background:linear-gradient(145deg,#ff9dc1,#e43d80);
+ position:relative;
 }
-.note{font-size:11px;color:#9992ad;margin-top:10px}
-.contact{
-  margin-top:25px;padding:22px;border:1px solid var(--border);
-  border-radius:13px;background:#12101d;
-  display:flex;justify-content:space-between;align-items:center;gap:15px;
+
+.lock:before{
+ content:"";position:absolute;
+ width:34px;height:33px;
+ border:7px solid white;border-radius:20px 20px 0 0;
+ top:-20px;left:18px;
 }
-.contact p{font-size:12px;color:var(--muted)}
-footer{
-  margin-top:35px;padding:30px 15px;text-align:center;
-  border-top:1px solid var(--border);background:#07060c;
+
+.lock:after{
+ content:"";position:absolute;
+ width:48px;height:39px;
+ background:white;border-radius:9px;
+ top:29px;left:18px;
 }
-footer p{font-size:11px;color:#9992ad;margin-top:6px}
-@media(max-width:760px){
-  .nav-inner{padding:10px}
-  .brand{font-size:17px;gap:7px}
-  .logo{width:36px;height:36px}
-  .nav-links{gap:9px;font-size:10px}
-  .hero-inner{padding:55px 17px 65px}
-  .trust{padding:10px 7px;gap:6px}
-  .trust-item strong{font-size:10px}
-  .trust-item small{font-size:9px}
-  .container{padding:25px 12px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .art{height:145px}
-  .info{padding:10px}
-  .info h3{font-size:13px}
-  .desc{font-size:10px}
-  .price{font-size:22px}
-  .form-grid{grid-template-columns:1fr}
-  .full{grid-column:auto}
-  .form-box{padding:17px 12px}
-  .contact{align-items:flex-start;flex-direction:column}
+
+input{
+ width:100%;padding:16px;margin:15px 0 22px;
+ background:#fff7fa;border:2px solid #ffc0d7;
+ border-radius:15px;color:#a33c67;
+ font-family:inherit;outline:none;font-size:15px;
 }
-@media(max-width:370px){
-  .nav-links{gap:5px;font-size:9px}
-  .grid{grid-template-columns:1fr}
-  .art{height:190px}
+
+input:focus{border-color:#e63b80}
+
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin:22px 0;
+}
+
+.stat{
+ padding:14px 5px;border-radius:17px;
+ background:linear-gradient(145deg,#fff,#ffe6f0);
+ box-shadow:5px 6px 15px #d84e8522;
+}
+
+.stat strong{display:block;font-size:23px;color:#e43d80}
+.stat span{font-size:10px}
+
+.gallery{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:15px;margin:22px 0;
+}
+
+.photo{
+ padding:7px 7px 13px;border-radius:17px;
+ background:white;box-shadow:7px 10px 18px #b941782c;
+ transition:.4s;transform:rotate(-2deg);
+}
+
+.photo:nth-child(even){transform:rotate(2deg)}
+.photo:hover{transform:translateY(-7px) rotate(0) scale(1.03)}
+
+.photo img{
+ width:100%;height:145px;
+ object-fit:cover;border-radius:11px;display:block;
+}
+
+.photo p{font-size:11px;margin-top:10px;color:#bd5d83}
+
+.footer{margin-top:25px;font-size:11px;letter-spacing:1px;color:#c07896}
+
+.toast{
+ position:fixed;bottom:25px;left:50%;
+ transform:translateX(-50%);
+ background:#c93475;color:white;
+ padding:13px 22px;border-radius:30px;
+ display:none;z-index:20;font-size:12px;
+ width:max-content;max-width:90%;
+}
+
+@media(max-width:380px){
+ .card{padding:24px 16px}
+ .brand{font-size:21px}
+ .photo img{height:120px}
 }
 </style>
 </head>
 
 <body>
-<nav class="nav">
-  <div class="nav-inner">
-    <a class="brand" href="#home">
-      <div class="logo">
-        <svg viewBox="0 0 40 40" aria-label="DP TOPUP logo">
-          <path d="M5 5h30l-5 8H15l-2 4h14l-5 8H10l-4 9h9l3-5h11l7-12H24l4-8H9z"/>
-        </svg>
-      </div>
-      <div class="brand-name">DP <span>TOPUP</span></div>
-    </a>
-    <div class="nav-links">
-      <a href="#home">ទំព័រដើម</a>
-      <a href="#robux">Robux</a>
-      <a href="#vc">VC</a>
-      <a href="#order">កម្មង់</a>
-    </div>
-  </div>
-</nav>
+<div id="particles"></div>
 
-<header class="hero" id="home">
-  <div class="hero-inner">
-    <span class="eyebrow">✦ DP TOPUP OFFICIAL STORE</span>
-    <h1>DP TOPUP<br><span class="gradient-text">YOUR GAME</span></h1>
-    <p>
-      សូមស្វាគមន៍មកកាន់ DP TOPUP។ ជ្រើសរើសកញ្ចប់ Robux
-      ឬសេវាជំនួយ Roblox Voice Chat របស់អ្នក។
-    </p>
-    <a class="btn" href="#robux">មើលកញ្ចប់ទំនិញ ↓</a>
-  </div>
-</header>
+<div class="container">
 
-<section class="trust">
-  <div class="trust-item">
-    <strong>🛡️ ព័ត៌មានច្បាស់លាស់</strong>
-    <small>បង្ហាញតម្លៃមុនកម្មង់</small>
+<section class="screen active" id="giftScreen">
+ <div class="card">
+  <div class="logo">KS</div>
+  <div class="subtitle">កាដូពិសេសសម្រាប់មនុស្សពិសេស</div>
+  <h1 class="brand">Kompheak × Sivmey</h1>
+
+  <div class="gift" onclick="openGift()">
+   <div class="gift-box" id="giftBox"></div>
   </div>
-  <div class="trust-item">
-    <strong>⚡ កម្មង់ងាយស្រួល</strong>
-    <small>ជ្រើសកញ្ចប់បានរហ័ស</small>
-  </div>
-  <div class="trust-item">
-    <strong>💬 Telegram Support</strong>
-    <small>ទាក់ទងអ្នកលក់</small>
-  </div>
+
+  <h2>មានអ្វីពិសេសសម្រាប់អូន 💗</h2>
+  <p class="description">
+   កាដូតូចមួយដែលបងរៀបចំដោយក្តីស្រឡាញ់។<br>
+   បើកមើលថាតើមានអ្វីនៅខាងក្នុង។
+  </p>
+
+  <br><br>
+  <button class="btn" onclick="openGift()">បើកកាដូរបស់អូន</button>
+  <div class="footer">រឿងស្នេហ៍របស់យើង • 2026</div>
+ </div>
 </section>
 
-<main class="container">
-  <section id="robux">
-    <div class="section-head">
-      <small>ROBUX COLLECTION</small>
-      <h2>🎮 កញ្ចប់ Robux</h2>
-      <p>តម្លៃជាគំរូ USD។ សូមកែតម្លៃឱ្យត្រូវនឹងហាងរបស់អ្នក។</p>
-    </div>
-    <div class="grid" id="robuxGrid"></div>
-  </section>
+<section class="screen" id="letterScreen">
+ <div class="card">
+  <div class="envelope"></div>
 
-  <section id="vc" class="vc-section">
-    <div class="section-head">
-      <small>VOICE CHAT SERVICES</small>
-      <h2>🎙️ សេវា Roblox VC</h2>
-      <p>
-        ជំនួយ និងការណែនាំសម្រាប់ Voice Chat។
-        មិនធានាថាគណនីទាំងអស់មានសិទ្ធិប្រើ VC ទេ។
-      </p>
-    </div>
-    <div class="grid" id="vcGrid"></div>
-  </section>
+  <div class="subtitle">សំបុត្រពីកុម្ភះ</div>
+  <h1 class="brand">ជូនចំពោះសីវមុី 💗</h1>
 
-  <section id="order" class="form-box">
-    <h2>🛒 សំណុំបែបបទកម្មង់</h2>
-    <p class="sub">បំពេញព័ត៌មាន រួចបញ្ជូនសារកម្មង់ទៅ Telegram។</p>
+  <br>
+  <div class="letter">
+ជូនចំពោះអូនសម្លាញ់ ❤️
 
-    <form id="orderForm">
-      <div class="form-grid">
-        <div>
-          <label for="username">Roblox Username *</label>
-          <input id="username" maxlength="50" required placeholder="បញ្ចូល Username">
-        </div>
-        <div>
-          <label for="service">សេវាកម្ម *</label>
-          <select id="service" required>
-            <option value="">ជ្រើសរើសសេវា</option>
-            <option value="Robux">Robux</option>
-            <option value="Roblox VC">Roblox VC</option>
-          </select>
-        </div>
-        <div class="full">
-          <label for="package">កញ្ចប់ដែលចង់បាន *</label>
-          <select id="package" required>
-            <option value="">ជ្រើសរើសសេវាជាមុន</option>
-          </select>
-        </div>
-        <div class="full">
-          <label for="note">ព័ត៌មានបន្ថែម</label>
-          <textarea id="note" maxlength="500" placeholder="សរសេរសារបន្ថែម (មិនចាំបាច់)"></textarea>
-        </div>
-      </div>
-      <button class="submit" type="submit">បញ្ជូនការកម្មង់ទៅ Telegram ↗</button>
-      <p class="note">Telegram អាចត្រូវការ Paste សារកម្មង់ដោយខ្លួនឯង។ កុំផ្ដល់ Password ឬកូដផ្ទៀងផ្ទាត់ Roblox។</p>
-    </form>
-  </section>
+អូនជាមនុស្សពិសេសម្នាក់សម្រាប់បង។
+បងពិតជារីករាយដែលបានស្គាល់អូន
+និងបានមានអូននៅក្នុងជីវិត។
 
-  <section class="contact">
-    <div>
-      <h3>ត្រូវការជំនួយ?</h3>
-      <p>ទាក់ទងតាម Telegram: @pheaksolo8</p>
-    </div>
-    <a class="btn" href="https://t.me/pheaksolo8" target="_blank" rel="noopener">Chat Telegram ↗</a>
-  </section>
-</main>
+បងចង់ឱ្យយើងចេះស្តាប់គ្នា
+យល់ចិត្តគ្នា និងគោរពគ្នាទៅវិញទៅមក។
 
-<footer>
-  <div class="brand" style="justify-content:center">
-    <div class="logo">
-      <svg viewBox="0 0 40 40"><path d="M5 5h30l-5 8H15l-2 4h14l-5 8H10l-4 9h9l3-5h11l7-12H24l4-8H9z"/></svg>
-    </div>
-    <div class="brand-name">DP <span>TOPUP</span></div>
+បងមិនសន្យាថារាល់ថ្ងៃនឹងល្អឥតខ្ចោះទេ
+តែបងសង្ឃឹមថាយើងនឹងចេះថែរក្សាគ្នា
+និងឆ្លងកាត់គ្រប់រឿងជាមួយគ្នា។
+
+អរគុណដែលបានចូលមកក្នុងជីវិតបង។
+អូនមានតម្លៃណាស់សម្រាប់បង។
+
+បងស្រឡាញ់អូនខ្លាំងណាស់ ❤️
+
+ដោយក្តីស្រឡាញ់
+គំពាក 💗
   </div>
-  <p>Roblox Top-Up & Support Store</p>
-  <p>© 2026 DP TOPUP. All rights reserved.</p>
-  <p>ហាងឯករាជ្យ មិនមែនជាហាងផ្លូវការរបស់ Roblox ទេ។</p>
-</footer>
+
+  <br><br>
+  <button class="btn" onclick="go('dateScreen')">បន្តទៅមុខ</button>
+ </div>
+</section>
+
+<section class="screen" id="dateScreen">
+ <div class="card">
+  <div class="lock"></div>
+
+  <div class="subtitle">អនុស្សាវរីយ៍សម្ងាត់របស់យើង</div>
+  <h1 class="brand">ថ្ងៃពិសេសរបស់យើង</h1>
+
+  <p class="description">
+   អូននៅចាំថ្ងៃដែលរឿងស្នេហ៍យើងចាប់ផ្តើមទេ?
+  </p>
+
+  <h2>១៤ / ១០ / ២០២៦</h2>
+
+  <input type="date" id="loveDate">
+
+  <button class="btn" onclick="unlock()">ដោះសោអនុស្សាវរីយ៍</button>
+
+  <br><br>
+  <p class="description">
+   សូមបញ្ចូលថ្ងៃដែលយើងចាប់ផ្តើមទាក់ទងគ្នា។
+  </p>
+ </div>
+</section>
+
+<section class="screen" id="memoryScreen">
+ <div class="card">
+  <div class="logo">KS</div>
+
+  <div class="subtitle">ពិភពតូចរបស់យើង</div>
+  <h1 class="brand">អនុស្សាវរីយ៍របស់យើង</h1>
+
+  <p class="description">Kompheak × Sivmey ❤️</p>
+
+  <div class="stats">
+   <div class="stat">
+    <strong id="days">0</strong>
+    <span>ថ្ងៃនៅជាមួយគ្នា</span>
+   </div>
+   <div class="stat">
+    <strong>∞</strong>
+    <span>ក្តីស្រឡាញ់</span>
+   </div>
+   <div class="stat">
+    <strong>០១</strong>
+    <span>រឿងរបស់យើង</span>
+   </div>
+  </div>
+
+  <h2>ពេលវេលាដ៏ស្រស់ស្អាត 💗</h2>
+  <p class="description">គ្រប់ពេលវេលាសុទ្ធតែមានអនុស្សាវរីយ៍។</p>
+
+  <div class="gallery" id="gallery"></div>
+
+  <button class="btn light" onclick="go('letterScreen')">
+   អានសំបុត្រស្នេហ៍របស់យើង
+  </button>
+
+  <div class="footer">
+   Kompheak × Sivmey<br>
+   បង្កើតឡើងដោយក្តីស្រឡាញ់ ❤️
+  </div>
+ </div>
+</section>
+
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
-const TELEGRAM_URL = "https://t.me/pheaksolo8";
-
-const products = {
-  "Robux": [
-    {name:"100 Robux",price:1.50,description:"កញ្ចប់ Robux តូច"},
-    {name:"400 Robux",price:4.99,description:"កញ្ចប់ Robux ចាប់ផ្ដើម"},
-    {name:"500 Robux",price:5.99,description:"កញ្ចប់ពេញនិយម"},
-    {name:"800 Robux",price:8.99,description:"កញ្ចប់ Robux បន្ថែម"},
-    {name:"1000 Robux",price:10.99,description:"កញ្ចប់ Robux ធំ"},
-    {name:"2000 Robux",price:20.99,description:"កញ្ចប់ Robux ពិសេស"}
-  ],
-  "Roblox VC": [
-    {name:"VC Setup Guide",price:1.00,description:"ការណែនាំសម្រាប់គណនីដែលមានសិទ្ធិ"},
-    {name:"VC Help Service",price:2.00,description:"ជំនួយដោះស្រាយបញ្ហា Voice Chat"}
-  ]
+const CONFIG = {
+ couple1:"Kompheak",
+ couple2:"Sivmey",
+ loveDate:"2026-10-14"
 };
 
-/* External photo URLs. If a photo fails, a colored fallback is shown. */
-const photos = {
-  robux: [
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnlV6TnTNL3FaJGBkXUfOs5J6W4xW2WhbSLTfo5jzZeA&s=10",
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnlV6TnTNL3FaJGBkXUfOs5J6W4xW2WhbSLTfo5jzZeA&s=10",
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnlV6TnTNL3FaJGBkXUfOs5J6W4xW2WhbSLTfo5jzZeA&s=10"
-  ],
-  vc: [
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTnOeMTsssfcg5DD1iNpmjOhukF4ZghbusEn3Lm-BCuBQ&s",
-    "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPqYoDXorIz2JqLliuQy0_JrdGBhENdfrZDUsr64cVIA&s=10"
-  ]
-};
+const PHOTOS = [
+ {
+  src:"https://i.postimg.cc/hvLrF57G/photo-6091561105743353321-y.jpg",
+  caption:"អនុស្សាវរីយ៍ដំបូងរបស់យើង"
+ },
+ {
+  src:"https://i.postimg.cc/KjPNXHgz/photo-6091561105743353316-y.jpg",
+  caption:"ផ្កាដ៏ស្រស់ស្អាត"
+ },
+ {
+  src:"https://i.postimg.cc/GtFQ05sm/photo-6091561105743353319-y.jpg",
+  caption:"ពេលវេលាដ៏ផ្អែមល្ហែម"
+ },
+ {
+  src:"https://i.postimg.cc/CLwCBJqr/photo-6091561105743353320-y.jpg",
+  caption:"នៅក្បែរគ្នាជានិច្ច"
+ }
+];
 
-const money = n => "$" + Number(n).toFixed(2);
+function go(id){
+ document.querySelectorAll(".screen")
+ .forEach(s=>s.classList.remove("active"));
 
-function createCard(item,type,index){
-  const card=document.createElement("article");
-  card.className="card";
+ document.getElementById(id).classList.add("active");
 
-  const art=document.createElement("div");
-  art.className="art";
-
-  const image=document.createElement("img");
-  image.className="photo";
-  image.src=photos[type][index % photos[type].length];
-  image.alt=type==="vc"?"Voice Chat microphone":"Gaming setup";
-  image.loading="lazy";
-  image.onerror=function(){
-    this.onerror=null;
-    this.style.display="none";
-    art.style.background="linear-gradient(135deg,#5427a0,#df3e9c)";
-  };
-  art.appendChild(image);
-
-  const tag=document.createElement("span");
-  tag.className="tag";
-  tag.textContent=type==="vc"?"VC SERVICE":"ROBUX";
-  art.appendChild(tag);
-
-  const artTitle=document.createElement("div");
-  artTitle.className="art-title";
-  artTitle.textContent=type==="vc"?"VOICE CHAT":"ROBUX";
-  art.appendChild(artTitle);
-
-  const info=document.createElement("div");
-  info.className="info";
-
-  const title=document.createElement("h3");
-  title.textContent=item.name;
-
-  const desc=document.createElement("p");
-  desc.className="desc";
-  desc.textContent=item.description;
-
-  const price=document.createElement("div");
-  price.className="price";
-  price.appendChild(document.createTextNode(money(item.price)));
-  const currency=document.createElement("small");
-  currency.textContent=" USD";
-  price.appendChild(currency);
-
-  const button=document.createElement("button");
-  button.className="order-btn";
-  button.type="button";
-  button.textContent="កម្មង់ឥឡូវនេះ";
-  button.addEventListener("click",()=>{
-    service.value=type==="vc"?"Roblox VC":"Robux";
-    updatePackages();
-    packageSelect.value=item.name;
-    document.getElementById("order").scrollIntoView({behavior:"smooth"});
-  });
-
-  info.append(title,desc,price,button);
-  card.append(art,info);
-  return card;
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-const robuxGrid=document.getElementById("robuxGrid");
-const vcGrid=document.getElementById("vcGrid");
-const service=document.getElementById("service");
-const packageSelect=document.getElementById("package");
+function openGift(){
+ const box=document.getElementById("giftBox");
+ box.style.transition="1s";
+ box.style.transform="scale(1.5) rotateY(180deg)";
+ box.style.opacity="0";
 
-products["Robux"].forEach((item,i)=>{
-  robuxGrid.appendChild(createCard(item,"robux",i));
-});
-products["Roblox VC"].forEach((item,i)=>{
-  vcGrid.appendChild(createCard(item,"vc",i));
-});
-
-function updatePackages(){
-  packageSelect.replaceChildren(
-    new Option(service.value?"ជ្រើសរើសកញ្ចប់":"ជ្រើសរើសសេវាជាមុន","")
-  );
-  (products[service.value]||[]).forEach(item=>{
-    packageSelect.add(new Option(
-      item.name+" — "+money(item.price),
-      item.name
-    ));
-  });
+ setTimeout(()=>go("letterScreen"),800);
 }
-service.addEventListener("change",updatePackages);
 
-document.getElementById("orderForm").addEventListener("submit",async function(e){
-  e.preventDefault();
+function notify(text){
+ const toast=document.getElementById("toast");
+ toast.textContent=text;
+ toast.style.display="block";
 
-  const username=document.getElementById("username").value.trim();
-  const type=service.value;
-  const item=(products[type]||[]).find(x=>x.name===packageSelect.value);
-  const note=document.getElementById("note").value.trim();
+ setTimeout(()=>toast.style.display="none",2500);
+}
 
-  if(!username||!item){
-    alert("សូមបំពេញព័ត៌មាន និងជ្រើសរើសកញ្ចប់ឱ្យបានត្រឹមត្រូវ។");
-    return;
-  }
+function unlock(){
+ const date=document.getElementById("loveDate").value;
 
-  const message=[
-    "សួស្តី DP TOPUP! ❤️",
-    "",
-    "ខ្ញុំចង់កម្មង់ទំនិញ។",
-    "Roblox Username: "+username,
-    "សេវាកម្ម: "+type,
-    "កញ្ចប់: "+item.name,
-    "តម្លៃ: "+money(item.price)+" USD",
-    "ព័ត៌មានបន្ថែម: "+(note||"គ្មាន"),
-    "",
-    "សូមបញ្ជាក់ការកម្មង់របស់ខ្ញុំ។"
-  ].join("\n");
+ if(!date){
+  notify("សូមបញ្ចូលថ្ងៃពិសេសរបស់យើងជាមុនសិន ❤️");
+  return;
+ }
 
-  let copied=false;
-  try{
-    if(navigator.clipboard && window.isSecureContext){
-      await navigator.clipboard.writeText(message);
-      copied=true;
-    }
-  }catch(error){}
+ if(date===CONFIG.loveDate){
+  notify("ត្រឹមត្រូវហើយ! សូមស្វាគមន៍មកកាន់អនុស្សាវរីយ៍របស់យើង 💗");
 
-  window.open(TELEGRAM_URL,"_blank","noopener");
+  setTimeout(()=>{
+   go("memoryScreen");
+   updateDays();
+  },800);
+ }else{
+  notify("ថ្ងៃមិនត្រឹមត្រូវទេ សាកល្បងម្តងទៀត!");
+ }
+}
 
-  if(copied){
-    alert("បាន Copy សារកម្មង់ហើយ! សូម Paste ក្នុង Telegram រួចចុច Send។");
-  }else{
-    window.prompt("សូម Copy សារនេះ រួច Paste ទៅ Telegram:",message);
-  }
-});
+function updateDays(){
+ const start=new Date(CONFIG.loveDate+"T00:00:00");
+ const now=new Date();
+
+ const difference=Math.max(0,Math.floor(
+  (now-start)/(1000*60*60*24)
+ ));
+
+ document.getElementById("days").textContent=difference;
+}
+
+function loadPhotos(){
+ const gallery=document.getElementById("gallery");
+ gallery.innerHTML="";
+
+ PHOTOS.forEach((photo,index)=>{
+  const frame=document.createElement("div");
+  frame.className="photo";
+
+  const img=document.createElement("img");
+  img.src=photo.src;
+  img.alt="រូបភាពអនុស្សាវរីយ៍ "+(index+1);
+  img.loading="lazy";
+
+  const caption=document.createElement("p");
+  caption.textContent=photo.caption;
+
+  frame.appendChild(img);
+  frame.appendChild(caption);
+  gallery.appendChild(frame);
+ });
+}
+
+const symbols=["♥","♡","✦","✧"];
+
+function createParticle(){
+ const p=document.createElement("div");
+ p.className="particle";
+ p.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+
+ p.style.left=Math.random()*100+"%";
+ p.style.fontSize=(12+Math.random()*22)+"px";
+ p.style.color="#ff4f91";
+ p.style.animationDuration=(7+Math.random()*8)+"s";
+
+ document.getElementById("particles").appendChild(p);
+
+ setTimeout(()=>p.remove(),16000);
+}
+
+setInterval(createParticle,650);
+
+loadPhotos();
+updateDays();
 </script>
+
 </body>
 </html>
